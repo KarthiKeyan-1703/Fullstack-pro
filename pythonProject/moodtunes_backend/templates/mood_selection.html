@@ -1,0 +1,59 @@
+<!-- templates/mood_selection.html -->
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Mood Selection{% endblock %}
+
+{% block content %}
+<div class="mood-selection-container">
+    <h2>Hello, {{ username }}! What's your mood today?</h2>
+    <div class="mood-grid">
+        <div class="mood-card" data-mood="happy">
+            <img src="{% static 'images/happy.png' %}" alt="Happy">
+            <h3>Happy</h3>
+        </div>
+        <div class="mood-card" data-mood="energetic">
+            <img src="{% static 'images/energetic.png' %}" alt="Energetic">
+            <h3>Energetic</h3>
+        </div>
+        <div class="mood-card" data-mood="relaxed">
+            <img src="{% static 'images/relaxed.png' %}" alt="Relaxed">
+            <h3>Relaxed</h3>
+        </div>
+          <div class="mood-card" data-mood="sad">
+            <img src="{% static 'images/sad.png' %}" alt="Sad">
+            <h3>Sad</h3>
+        </div>
+          <div class="mood-card" data-mood="romantic">
+            <img src="{% static 'images/romantic.png' %}" alt="Romantic">
+            <h3>Romantic</h3>
+        </div>
+
+        <div class="mood-card" data-mood="angry">
+            <img src="{% static 'images/angry.png' %}" alt="Angry">
+            <h3>Angry</h3>
+        </div>
+
+    </div>
+
+    <div id="playlist-container" style="display: none;">
+        <div class="playlist-header"> <!-- New wrapper for heading and back button -->
+            <h3>Songs for a <span id="current-mood-display"></span> mood:</h3>
+            <button id="back-to-moods-top" class="small-back-button" style="display:none;">&larr; Back to Moods</button>
+        </div>
+        <ul id="song-list">
+            <!-- Songs will be injected here by JavaScript -->
+        </ul>
+        <div class="audio-player">
+            <audio id="audio-player-element" controls autoplay></audio>
+            <p>Now Playing: <span id="now-playing-title"></span> - <span id="now-playing-artist"></span></p>
+        </div>
+        <!-- Keep the bottom button as well, or remove it if you only want the top one -->
+        <button id="back-to-moods-bottom">Choose Another Mood</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/mood_selection.js' %}"></script>
+{% endblock %}
